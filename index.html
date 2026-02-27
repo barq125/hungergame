@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>روابط المطعم - Social Links</title>
+    <title>Hunger Games - Social Links</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -12,245 +15,347 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #1D1D1C;
+            font-family: 'Poppins', sans-serif;
+            background: #111111;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 500px;
-            width: 100%;
-            background: white;
-            border-radius: 25px;
-            box-shadow: 0 20px 60px rgba(29, 29, 28, 0.15);
-            overflow: hidden;
-            animation: fadeIn 0.6s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .header {
-            background: linear-gradient(135deg, #FC6F3C 0%, #e85a28 100%);
-            padding: 40px 20px;
-            text-align: center;
+            padding: 24px 16px;
             position: relative;
-            overflow: hidden;
+            overflow-x: hidden;
         }
 
-        .header::before {
+        /* Animated background blobs */
+        body::before, body::after {
             content: '';
-            position: absolute;
-            top: -50%;
-            right: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-            animation: pulse 3s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 0.5; }
-            50% { transform: scale(1.1); opacity: 0.3; }
-        }
-
-        .logo-container {
-            width: 120px;
-            height: 120px;
-            margin: 0 auto 20px;
-            background: white;
+            position: fixed;
             border-radius: 50%;
-            padding: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            filter: blur(80px);
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::before {
+            width: 400px;
+            height: 400px;
+            background: #FC6F3C;
+            top: -100px;
+            left: -100px;
+            animation: blob1 8s ease-in-out infinite;
+        }
+        body::after {
+            width: 350px;
+            height: 350px;
+            background: #e85a28;
+            bottom: -80px;
+            right: -80px;
+            animation: blob2 10s ease-in-out infinite;
+        }
+        @keyframes blob1 {
+            0%,100% { transform: translate(0,0) scale(1); }
+            50%      { transform: translate(40px,30px) scale(1.1); }
+        }
+        @keyframes blob2 {
+            0%,100% { transform: translate(0,0) scale(1); }
+            50%      { transform: translate(-30px,-20px) scale(1.08); }
+        }
+
+        /* Card */
+        .container {
+            max-width: 420px;
+            width: 100%;
+            background: #1a1a1a;
+            border-radius: 28px;
+            border: 1px solid rgba(255,255,255,0.07);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+            overflow: hidden;
+            animation: fadeUp 0.7s cubic-bezier(.22,1,.36,1) both;
             position: relative;
             z-index: 1;
         }
 
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(32px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(145deg, #FC6F3C 0%, #c94a1a 100%);
+            padding: 44px 24px 36px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 60% 0%, rgba(255,255,255,0.18) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        /* Logo */
+        .logo-wrapper {
+            position: relative;
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 18px;
+            z-index: 2;
+        }
+        .logo-ring {
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.15) 60%, rgba(255,255,255,0.9) 100%);
+            animation: spin 6s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .logo-container {
+            position: relative;
+            width: 110px;
+            height: 110px;
+            background: #fff;
+            border-radius: 50%;
+            padding: 10px;
+            overflow: hidden;
+            z-index: 1;
+        }
         .logo-container img {
             width: 100%;
             height: 100%;
             object-fit: contain;
-        }
-
-        .logo-placeholder {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 48px;
-            color: #FC6F3C;
+            border-radius: 50%;
         }
 
         .header h1 {
-            color: white;
-            font-size: 28px;
-            font-weight: bold;
-            margin-bottom: 8px;
+            color: #fff;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
             position: relative;
-            z-index: 1;
+            z-index: 2;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.25);
         }
-
         .header p {
-            color: rgba(255,255,255,0.95);
-            font-size: 16px;
+            color: rgba(255,255,255,0.85);
+            font-size: 14px;
+            font-weight: 400;
             position: relative;
-            z-index: 1;
+            z-index: 2;
+            letter-spacing: 0.3px;
         }
 
+        /* Links section */
         .links-container {
-            padding: 30px 25px;
+            padding: 28px 22px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
         }
 
+        /* Base link card */
         .link-item {
-            display: block;
-            background: linear-gradient(135deg, #E8E5D2 0%, #ddd9c0 100%);
-            color: #1D1D1C;
-            text-decoration: none;
-            padding: 18px 25px;
-            margin-bottom: 15px;
-            border-radius: 15px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(29, 29, 28, 0.08);
             display: flex;
             align-items: center;
-            gap: 15px;
-            font-size: 16px;
+            gap: 16px;
+            text-decoration: none;
+            padding: 16px 20px;
+            border-radius: 18px;
+            background: #242424;
+            border: 1px solid rgba(255,255,255,0.07);
+            color: #f0f0f0;
+            font-size: 15px;
             font-weight: 600;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
             position: relative;
             overflow: hidden;
         }
-
         .link-item::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(252, 111, 60, 0.15), transparent);
-            transition: left 0.5s ease;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: 18px;
         }
-
-        .link-item:hover::before {
-            left: 100%;
-        }
-
         .link-item:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(252, 111, 60, 0.25);
-            background: linear-gradient(135deg, #FC6F3C 0%, #e85a28 100%);
-            color: white;
+            transform: translateY(-4px) scale(1.01);
         }
-
         .link-item:active {
-            transform: translateY(-1px);
+            transform: translateY(-1px) scale(0.99);
         }
 
+        /* Facebook hover */
+        .link-item.fb:hover        { box-shadow: 0 12px 35px rgba(24,119,242,0.4); border-color: rgba(24,119,242,0.5); background: #1e2d4a; }
+        /* Instagram hover */
+        .link-item.ig:hover        { box-shadow: 0 12px 35px rgba(214,41,118,0.4); border-color: rgba(214,41,118,0.4); background: #2a1a27; }
+        /* TikTok hover */
+        .link-item.tt:hover        { box-shadow: 0 12px 35px rgba(105,201,208,0.35); border-color: rgba(105,201,208,0.4); background: #131e1f; }
+
+        /* Icon bubble */
         .link-icon {
-            font-size: 28px;
-            width: 45px;
-            height: 45px;
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: white;
-            border-radius: 12px;
-            flex-shrink: 0;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease;
         }
-
-        .facebook-icon {
-            background: #1877F2;
-            color: white;
-            font-weight: bold;
-            font-size: 24px;
-            font-family: Arial, sans-serif;
-        }
-
         .link-item:hover .link-icon {
-            background: rgba(255, 255, 255, 0.95);
-            transform: scale(1.1) rotate(5deg);
+            transform: scale(1.12) rotate(-4deg);
         }
 
+        /* Brand icon backgrounds */
+        .fb-icon { background: #1877F2; }
+        .ig-icon  { background: radial-gradient(circle at 30% 110%, #FFDC80 0%, #FCAF45 15%, #F77737 30%, #F56040 45%, #FD1D1D 60%, #E1306C 70%, #C13584 80%, #833AB4 90%, #5B51D8 100%); }
+        .tt-icon  { background: #010101; }
+
+        .link-icon svg {
+            width: 26px;
+            height: 26px;
+            display: block;
+        }
+
+        /* Link text area */
         .link-text {
             flex: 1;
         }
+        .link-name {
+            display: block;
+            font-size: 16px;
+            font-weight: 700;
+            color: #f5f5f5;
+        }
+        .link-sub {
+            display: block;
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+            font-weight: 400;
+            margin-top: 2px;
+        }
 
+        /* Arrow chevron */
+        .link-arrow {
+            color: rgba(255,255,255,0.25);
+            font-size: 18px;
+            transition: color 0.25s ease, transform 0.25s ease;
+            line-height: 1;
+        }
+        .link-item:hover .link-arrow {
+            color: rgba(255,255,255,0.7);
+            transform: translateX(4px);
+        }
+
+        /* Footer */
         .footer {
             text-align: center;
-            padding: 20px;
-            color: #1D1D1C;
-            font-size: 14px;
-            opacity: 0.7;
+            padding: 16px 20px 24px;
+            color: rgba(255,255,255,0.3);
+            font-size: 13px;
+        }
+        .footer span {
+            color: #FC6F3C;
+        }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: rgba(255,255,255,0.06);
+            margin: 0 22px;
         }
 
         @media (max-width: 480px) {
-            .container {
-                border-radius: 0;
-            }
-            
-            .header h1 {
-                font-size: 24px;
-            }
-            
-            .link-item {
-                padding: 15px 20px;
-                font-size: 15px;
-            }
+            .container { border-radius: 20px; }
+            .header    { padding: 36px 20px 30px; }
+            .header h1 { font-size: 22px; }
+            .link-item { padding: 14px 16px; }
+            .link-name { font-size: 15px; }
         }
-    </style>
+</style>
 </head>
 <body>
     <div class="container">
+
+        <!-- Header -->
         <div class="header">
-            <div class="logo-container">
-                <!-- ضع اللوجو هنا -->
-                <img id="logoImg" src="logo.png" alt="Logo" style="display: none;">
-                <div class="logo-placeholder" id="logoPlaceholder">🍽️</div>
+            <div class="logo-wrapper">
+                <div class="logo-ring"></div>
+                <div class="logo-container">
+                    <img src="logo.png" alt="Hunger Games Logo"
+                         onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23FC6F3C%22/%3E%3Ctext x=%2250%22 y=%2268%22 text-anchor=%22middle%22 font-size=%2252%22%3E🍽%3C/text%3E%3C/svg%3E'">
+                </div>
             </div>
-            <h1>Hunger Game</h1>
+            <h1>Hunger Games</h1>
             <p>Follow us on social media</p>
         </div>
 
+        <!-- Links -->
         <div class="links-container">
-            <a href="https://www.facebook.com/share/1R9SMgwT79/?mibextid=wwXIfr" class="link-item" target="_blank">
-                <div class="link-icon facebook-icon">f</div>
-                <span class="link-text">Facebook</span>
+
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/share/1DWiVgw6Dk/?mibextid=wwXIfr"
+               class="link-item fb" target="_blank" rel="noopener noreferrer"
+               aria-label="Hunger Games on Facebook">
+                <div class="link-icon fb-icon">
+                    <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 12.073C24 5.404 18.627 0 12 0S0 5.404 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.313 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.885v2.268h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+                    </svg>
+                </div>
+                <div class="link-text">
+                    <span class="link-name">Facebook</span>
+                    <span class="link-sub">@HungerGame</span>
+                </div>
+                <span class="link-arrow">›</span>
             </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/hunger_games1.1?igsh=dTI2YzIya3JsanFq&utm_source=qr"
+               class="link-item ig" target="_blank" rel="noopener noreferrer"
+               aria-label="Hunger Games on Instagram">
+                <div class="link-icon ig-icon">
+                    <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                    </svg>
+                </div>
+                <div class="link-text">
+                    <span class="link-name">Instagram</span>
+                    <span class="link-sub">@hunger_games1.1</span>
+                </div>
+                <span class="link-arrow">›</span>
+            </a>
+
+            <!-- TikTok -->
+            <a href="https://www.tiktok.com/@hunger.games676?_r=1&_t=ZS-94Fy4oX1GCY"
+               class="link-item tt" target="_blank" rel="noopener noreferrer"
+               aria-label="Hunger Games on TikTok">
+                <div class="link-icon tt-icon">
+                    <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.84 1.56V6.79a4.86 4.86 0 01-1.07-.1z"/>
+                    </svg>
+                </div>
+                <div class="link-text">
+                    <span class="link-name">TikTok</span>
+                    <span class="link-sub">@hunger.games676</span>
+                </div>
+                <span class="link-arrow">›</span>
+            </a>
+
         </div>
 
+        <div class="divider"></div>
+
+        <!-- Footer -->
         <div class="footer">
-            <p>Thank you for visiting 💚</p>
+            Made with <span>♥</span> by Hunger Games
         </div>
-    </div>
 
-    <script>
-        // إظهار اللوجو إذا كان موجود
-        const logoImg = document.getElementById('logoImg');
-        const logoPlaceholder = document.getElementById('logoPlaceholder');
-        
-        logoImg.onload = function() {
-            logoImg.style.display = 'block';
-            logoPlaceholder.style.display = 'none';
-        };
-        
-        logoImg.onerror = function() {
-            logoImg.style.display = 'none';
-            logoPlaceholder.style.display = 'flex';
-        };
-    </script>
+    </div>
 </body>
 </html>
